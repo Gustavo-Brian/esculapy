@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+**/coverage/
+**/uploads/
+**/dist/
+**/node_modules/
+**/.expo/
+**/target/
+*.log
+*.jks
+*.keystore
+*.pem
+*.p12
