@@ -19,6 +19,7 @@ import ucb.app.esculapy.service.PedidoService;
  * Acesso restrito a usuários com a role 'CLIENTE'.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/pedidos")
 @PreAuthorize("hasRole('CLIENTE')")
 @RequiredArgsConstructor
@@ -33,6 +34,8 @@ public class PedidoController {
      * @param request O DTO contendo a lista de itens e o ID do endereço.
      * @return Uma resposta de API contendo o objeto {@link Pedido} criado.
      */
+    @io.swagger.v3.oas.annotations.Operation(summary = "Reserve one pharmacy's stock",
+            description = "Non-idempotent. Each offer may appear once. Returns 409 on stock conflict.")
     @PostMapping
     public ApiResponse<Pedido> criarPedido(
             @Valid @RequestBody CriarPedidoRequest request

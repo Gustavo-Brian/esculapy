@@ -14,7 +14,8 @@ public class CriarPedidoRequest {
 
     @Valid
     @NotEmpty
-    private List<ItemCarrinho> itens;
+    @jakarta.validation.constraints.Size(max = 100)
+    private List<@NotNull ItemCarrinho> itens;
 
     @NotNull(message = "O ID do endereço de entrega é obrigatório.")
     private Long enderecoId;

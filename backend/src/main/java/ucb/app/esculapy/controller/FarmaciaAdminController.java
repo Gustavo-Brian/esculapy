@@ -18,6 +18,7 @@ import ucb.app.esculapy.service.PedidoService;
  * Gerencia informações da farmácia, funcionários, estoque e pedidos.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/farmacia-admin")
 @PreAuthorize("hasRole('ROLE_LOJISTA_ADMIN')")
 @RequiredArgsConstructor

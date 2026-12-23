@@ -38,7 +38,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 // Desabilita a proteção CSRF, pois estamos usando autenticação baseada em token (JWT)
-                .csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable()) // Only explicit bearer tokens, no ambient session cookie.
+                .exceptionHandling(errors -> errors.authenticationEntryPoint(
+                        (request, response, failure) -> response.setStatus(401)))
 
                 // Habilita a configuração CORS definida separadamente (em CorsConfig)
                 .cors(cors -> {})

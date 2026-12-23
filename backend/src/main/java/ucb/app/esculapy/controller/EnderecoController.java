@@ -16,6 +16,7 @@ import ucb.app.esculapy.service.EnderecoService;
  * Acesso restrito a usuários com a role 'CLIENTE'.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/enderecos")
 @PreAuthorize("hasRole('CLIENTE')")
 @RequiredArgsConstructor

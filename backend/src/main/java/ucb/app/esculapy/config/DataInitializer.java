@@ -1,75 +1,49 @@
 package ucb.app.esculapy.config;
 
-import ucb.app.esculapy.model.Role;
-import ucb.app.esculapy.model.Usuario;
-import ucb.app.esculapy.repository.RoleRepository;
-import ucb.app.esculapy.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import ucb.app.esculapy.model.Usuario;
+import ucb.app.esculapy.repository.RoleRepository;
+import ucb.app.esculapy.repository.UsuarioRepository;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
-import java.util.UUID;
 
-/**
- * Componente de inicialização de dados que executa tarefas ao iniciar a aplicação.
- * Responsável por garantir a existência de roles básicas e criar um usuário administrador mestre
- * se não houver usuários cadastrados.
- */
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
+    private final RoleRepository roles;
+    private final UsuarioRepository users;
+    private final PasswordEncoder encoder;
 
-    private final RoleRepository roleRepository;
-    private final UsuarioRepository usuarioRepository;
-    private final PasswordEncoder passwordEncoder;
+    @Value("${ADMIN_EMAIL:}")
+    private String email;
+    @Value("${ADMIN_PASSWORD:}")
+    private String password;
+    @Value("${jwt.secret}")
+    private String key;
+    @Value("${pagamento.webhook.secret}")
+    private String webhook;
 
-    /**
-     * Executa a lógica de inicialização de dados.
-     *
-     * @param args Argumentos de linha de comando.
-     * @throws Exception Se ocorrer um erro durante a execução.
-     */
     @Override
-    public void run(String... args) throws Exception {
-
-        garantirRole("ROLE_CLIENTE");
-        garantirRole("ROLE_LOJISTA_ADMIN");
-        garantirRole("ROLE_FARMACEUTICO");
-        garantirRole("ROLE_ADMIN");
-
-        if (usuarioRepository.count() == 0) {
-            String senhaPadrao = UUID.randomUUID().toString().substring(0, 8);
-            String emailPadrao = "admin_" + UUID.randomUUID().toString().substring(0, 4) + "@esculapy.com";
-
-            Role adminRole = roleRepository.findByNome("ROLE_ADMIN")
-                    .orElseThrow(() -> new RuntimeException("ROLE_ADMIN não encontrada."));
-
-            Usuario adminUser = new Usuario(
-                    emailPadrao,
-                    passwordEncoder.encode(senhaPadrao)
-            );
-            adminUser.setRoles(Set.of(adminRole));
-            usuarioRepository.save(adminUser);
-
-            System.out.println("------------------------------------------------------------------");
-            System.out.println(">>> USUÁRIO ADMIN MASTER CRIADO");
-            System.out.println(">>> E-mail: " + adminUser.getEmail());
-            System.out.println(">>> Senha: " + senhaPadrao);
-            System.out.println("------------------------------------------------------------------");
+    @Transactional
+    public void run(String... args) {
+        if (key.isBlank() || key.length() < 32 || webhook.isBlank() || webhook.length() < 32 || key.equals(webhook)) {
+            throw new IllegalStateException("Set independent JWT_SECRET and WEBHOOK_SECRET (32+ characters)");
         }
-    }
-
-    /**
-     * Verifica e garante que uma Role com o nome especificado existe no banco de dados.
-     * Se não existir, a Role é criada.
-     *
-     * @param nomeRole O nome da Role (ex: "ROLE_ADMIN").
-     */
-    private void garantirRole(String nomeRole) {
-        if (roleRepository.findByNome(nomeRole).isEmpty()) {
-            roleRepository.save(new Role(nomeRole));
+        if (users.count() != 0) {
+            return;
         }
+        if (!email.contains("@") || password.isBlank() || password.length() < 12
+                || password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new IllegalStateException("First start requires ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters, up to 72 bytes)");
+        }
+        Usuario admin = new Usuario(email, encoder.encode(password));
+        admin.setRoles(Set.of(roles.findByNome("ROLE_ADMIN").orElseThrow()));
+        users.save(admin);
     }
 }

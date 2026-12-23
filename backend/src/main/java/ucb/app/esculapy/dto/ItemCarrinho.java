@@ -15,5 +15,6 @@ public class ItemCarrinho {
 
     @NotNull
     @Min(1)
+    @jakarta.validation.constraints.Max(1000000)
     private Integer quantidade;
 }

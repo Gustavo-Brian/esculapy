@@ -271,6 +271,10 @@ public class CatalogoService {
             throw new ConflictException("Não é permitido alterar o ProdutoId de um item de estoque. Crie um novo item.");
         }
 
+        if (!java.util.Objects.equals(item.getVersion(), request.getVersion())) {
+            throw new ConflictException("Estoque alterado. Atualize antes de editar.");
+        }
+        if (request.getAtivo() != null) item.setAtivo(request.getAtivo());
         item.setPreco(request.getPreco());
         item.setQuantidade(request.getQuantidade());
 

@@ -26,15 +26,19 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @jakarta.persistence.Version
+    private long version;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "cliente_id")
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"cpf", "numeroCelular", "dataNascimento"})
     private Cliente cliente;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PedidoStatus status;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal valorTotal;
 
     private LocalDateTime dataPedido = LocalDateTime.now();

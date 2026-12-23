@@ -17,6 +17,7 @@ import ucb.app.esculapy.service.PedidoService;
  * Gerencia a visualização de pedidos e a validação de receitas.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/farmaceutico")
 @PreAuthorize("hasRole('FARMACEUTICO')")
 @RequiredArgsConstructor

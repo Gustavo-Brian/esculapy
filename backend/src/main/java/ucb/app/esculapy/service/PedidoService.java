@@ -70,7 +70,15 @@ public class PedidoService {
         List<ItemPedido> itensPedido = new ArrayList<>();
         boolean receitaExigida = false;
 
-        for (ItemCarrinho itemDTO : request.getItens()) {
+        // Process stock in a stable order across overlapping baskets.
+        var items = new java.util.TreeMap<Long, ItemCarrinho>();
+        for (ItemCarrinho item : request.getItens()) {
+            if (item.getQuantidade() < 1 || items.putIfAbsent(item.getEstoqueLojistaId(), item) != null) {
+                throw new ConflictException("Quantidade inválida ou item repetido.");
+            }
+        }
+        Long pharmacyId = null;
+        for (ItemCarrinho itemDTO : items.values()) {
             EstoqueLojista estoque = estoqueLojistaRepository.findById(itemDTO.getEstoqueLojistaId())
                     .orElseThrow(() -> new ResourceNotFoundException("Item de estoque " + itemDTO.getEstoqueLojistaId() + " não encontrado."));
 
@@ -78,6 +86,15 @@ public class PedidoService {
                 // Reverte o estoque de todos os itens já processados em caso de falha.
                 throw new ConflictException("Estoque insuficiente para o produto " + estoque.getProduto().getNome());
             }
+            if (!estoque.isAtivo() || !estoque.getProduto().isAtivo()
+                    || estoque.getFarmacia().getStatus() != ucb.app.esculapy.model.enums.LojistaStatus.ATIVO) {
+                throw new ConflictException("Oferta indisponível.");
+            }
+            if (pharmacyId != null && !pharmacyId.equals(estoque.getFarmacia().getId())) {
+                throw new ConflictException("Crie um pedido por farmácia.");
+            }
+            pharmacyId = estoque.getFarmacia().getId();
+
             if (estoque.getProduto().getTipoReceita() != TipoReceita.NAO_EXIGIDO) {
                 receitaExigida = true;
             }
@@ -309,16 +326,16 @@ public class PedidoService {
         Pedido pedido = getPedidoValidadoLojista(pedidoId, farmacia.getId());
         PedidoStatus novoStatus = request.getStatus();
 
-        if (pedido.getStatus() == PedidoStatus.CANCELADO || pedido.getStatus() == PedidoStatus.RECUSADO || pedido.getStatus() == PedidoStatus.ENTREGUE) {
-            throw new ForbiddenException("Pedido finalizado/cancelado/recusado não pode ter o status alterado.");
+        PedidoStatus next = switch (pedido.getStatus()) {
+            case CONFIRMADO -> PedidoStatus.EM_PREPARACAO;
+            case EM_PREPARACAO -> PedidoStatus.PRONTO_PARA_ENTREGA;
+            case PRONTO_PARA_ENTREGA -> PedidoStatus.EM_TRANSPORTE;
+            case EM_TRANSPORTE -> PedidoStatus.ENTREGUE;
+            default -> null;
+        };
+        if (next == null || novoStatus != next) {
+            throw new ConflictException("Transição inválida. Use as ações de aceite e recusa.");
         }
-
-        if (novoStatus == PedidoStatus.AGUARDANDO_RECEITA ||
-                novoStatus == PedidoStatus.AGUARDANDO_PAGAMENTO ||
-                novoStatus == PedidoStatus.AGUARDANDO_CONFIRMACAO) {
-            throw new ForbiddenException("Transição de status inválida para lojista. Status não pode ser regredido ou pulado para inicial.");
-        }
-
         pedido.setStatus(novoStatus);
         return pedidoRepository.save(pedido);
     }
@@ -395,7 +412,7 @@ public class PedidoService {
     private void estornarEstoquePedido(Pedido pedido) {
         for (ItemPedido item : pedido.getItens()) {
             EstoqueLojista estoque = item.getEstoqueLojista();
-            estoque.setQuantidade(estoque.getQuantidade() + item.getQuantidade());
+            estoque.setQuantidade(Math.addExact(estoque.getQuantidade(), item.getQuantidade()));
             estoqueLojistaRepository.save(estoque);
         }
     }
@@ -411,6 +428,10 @@ public class PedidoService {
         Receita receita = pedido.getReceita();
         if (receita == null) {
             throw new ResourceNotFoundException("Pedido " + pedido.getId() + " não possui uma receita anexada.");
+        }
+        if (pedido.getStatus() != PedidoStatus.AGUARDANDO_PAGAMENTO
+                || receita.getStatus() != ReceitaStatus.PENDENTE_VALIDACAO) {
+            throw new ConflictException("Receita ou pedido já processado.");
         }
         return receita;
     }

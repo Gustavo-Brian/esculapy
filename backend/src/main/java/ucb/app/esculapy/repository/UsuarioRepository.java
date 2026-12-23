@@ -17,7 +17,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
      * @param email O e-mail do usuário.
      * @return Um Optional contendo o Usuário com seus dados de perfil carregados.
      */
-    @EntityGraph(attributePaths = {"roles", "cliente", "farmaciaAdmin", "farmaceutico"})
+    @EntityGraph(attributePaths = {"roles", "cliente", "farmaciaAdmin", "farmaceutico", "farmaceutico.farmacia"})
     Optional<Usuario> findByEmail(String email);
 
     Boolean existsByEmail(String email);

@@ -27,6 +27,9 @@ public class EstoqueLojista {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @jakarta.persistence.Version
+    private long version;
+
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "farmacia_id")
@@ -37,7 +40,7 @@ public class EstoqueLojista {
     @JoinColumn(name = "produto_id")
     private Produto produto;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal preco;
 
     @Column(nullable = false)

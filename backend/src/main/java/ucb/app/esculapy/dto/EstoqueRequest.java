@@ -17,7 +17,11 @@ public class EstoqueRequest {
 
     @NotNull(message = "O preço não pode ser nulo.")
     @Positive(message = "O preço deve ser maior que zero.")
+    @jakarta.validation.constraints.Digits(integer = 9, fraction = 2)
     private BigDecimal preco;
+
+    private Long version;
+    private Boolean ativo;
 
     @NotNull(message = "A quantidade não pode ser nula.")
     @Min(value = 0, message = "A quantidade não pode ser negativa.")

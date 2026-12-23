@@ -4,7 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class EsculapyApplicationTests {
+@org.springframework.test.context.ActiveProfiles("test")
+class EsculapyApplicationIT {
 
     @Test
     void contextLoads() {

@@ -54,8 +54,8 @@ public interface EstoqueLojistaRepository extends JpaRepository<EstoqueLojista, 
     @Query(value = "SELECT el FROM EstoqueLojista el " +
             "JOIN FETCH el.produto p " +
             "JOIN FETCH el.farmacia f " +
-            "WHERE el.produto.id = :produtoId AND el.ativo = true AND el.quantidade > 0 AND p.ativo = true",
-            countQuery = "SELECT COUNT(el) FROM EstoqueLojista el WHERE el.produto.id = :produtoId AND el.ativo = true AND el.quantidade > 0 AND el.produto.ativo = true")
+            "WHERE el.produto.id = :produtoId AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND el.quantidade > 0 AND p.ativo = true",
+            countQuery = "SELECT COUNT(el) FROM EstoqueLojista el WHERE el.produto.id = :produtoId AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND el.quantidade > 0 AND el.produto.ativo = true")
     Page<EstoqueLojista> findOfertasByProdutoId(@Param("produtoId") Long produtoId, Pageable pageable);
 
     /**
@@ -68,8 +68,8 @@ public interface EstoqueLojistaRepository extends JpaRepository<EstoqueLojista, 
     @Query(value = "SELECT el FROM EstoqueLojista el " +
             "JOIN FETCH el.produto p " +
             "JOIN FETCH el.farmacia f " +
-            "WHERE p.nome LIKE %:nomeProduto% AND el.ativo = true AND el.quantidade > 0 AND p.ativo = true",
-            countQuery = "SELECT COUNT(el) FROM EstoqueLojista el JOIN el.produto p WHERE p.nome LIKE %:nomeProduto% AND el.ativo = true AND el.quantidade > 0 AND p.ativo = true")
+            "WHERE p.nome LIKE %:nomeProduto% AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND el.quantidade > 0 AND p.ativo = true",
+            countQuery = "SELECT COUNT(el) FROM EstoqueLojista el JOIN el.produto p WHERE p.nome LIKE %:nomeProduto% AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND el.quantidade > 0 AND p.ativo = true")
     Page<EstoqueLojista> findByProdutoNomeContendo(@Param("nomeProduto") String nomeProduto, Pageable pageable);
 
     /**
@@ -81,8 +81,8 @@ public interface EstoqueLojistaRepository extends JpaRepository<EstoqueLojista, 
      */
     @Query(value = "SELECT el FROM EstoqueLojista el " +
             "JOIN FETCH el.produto p " +
-            "WHERE el.farmacia.id = :farmaciaId AND el.ativo = true AND p.ativo = true",
-            countQuery = "SELECT COUNT(el) FROM EstoqueLojista el WHERE el.farmacia.id = :farmaciaId AND el.ativo = true AND el.produto.ativo = true")
+            "WHERE el.farmacia.id = :farmaciaId AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND p.ativo = true",
+            countQuery = "SELECT COUNT(el) FROM EstoqueLojista el WHERE el.farmacia.id = :farmaciaId AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND el.produto.ativo = true")
     Page<EstoqueLojista> findPublicoByFarmaciaId(@Param("farmaciaId") Long farmaciaId, Pageable pageable);
 
     /**
@@ -93,6 +93,6 @@ public interface EstoqueLojistaRepository extends JpaRepository<EstoqueLojista, 
      */
     @Query("SELECT el FROM EstoqueLojista el " +
             "JOIN FETCH el.produto p " +
-            "WHERE el.id = :estoqueId AND el.ativo = true AND p.ativo = true")
+            "WHERE el.id = :estoqueId AND el.farmacia.status = ucb.app.esculapy.model.enums.LojistaStatus.ATIVO AND el.ativo = true AND p.ativo = true")
     Optional<EstoqueLojista> findPublicoById(@Param("estoqueId") Long estoqueId);
 }

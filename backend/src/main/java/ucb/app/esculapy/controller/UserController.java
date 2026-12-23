@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
  * Controlador REST para o gerenciamento de perfis e informações do usuário logado.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
 public class UserController {
