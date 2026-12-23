@@ -4,8 +4,8 @@
  */
 
 import { useState, useCallback, useEffect } from 'react';
-import { ServicoCarrinho } from '@/app/cart/servicos/ServicoCarrinho';
-import { ItemCarrinho } from '@/app/cart/tipos/ItemCarrinho';
+import { ServicoCarrinho } from '@/features/cart/servicos/ServicoCarrinho';
+import { ItemCarrinho } from '@/features/cart/tipos/ItemCarrinho';
 import type { EstoqueResponse } from '../servicos/types/api.types';
 
 // Instância singleton do serviço

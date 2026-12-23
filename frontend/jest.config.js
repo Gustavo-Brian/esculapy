@@ -9,7 +9,7 @@ module.exports = {
     '**/__tests__/**/*.(test|spec).(ts|tsx|js)',
   ],
   collectCoverageFrom: [
-    'app/**/*.{ts,tsx}',
+    'features/**/*.{ts,tsx}',
     'src/**/*.{ts,tsx}',
     '!**/*.d.ts',
     '!**/node_modules/**',

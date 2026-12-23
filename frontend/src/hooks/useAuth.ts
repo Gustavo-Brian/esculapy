@@ -8,6 +8,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { getToken, getUserData, saveToken, saveUserData, clearAuthData } from '@/src/servicos/auth/storage';
 
 interface DadosUsuario {
+  role?: string;
+  telefone?: string;
   id: number;
   email: string;
   nome?: string;
@@ -117,40 +119,6 @@ export function useAuth() {
   /**
    * Registra uma nova farmácia
    */
-  const registerFarmacia = useCallback(async (dadosFarmacia: any) => {
-    try {
-      definirCarregando(true);
-
-      console.log('[useAuth] Registrando farmácia:', dadosFarmacia);
-
-      // TODO: Quando backend implementar:
-      // const resposta = await apiPost('/api/farmacias/registrar', dadosFarmacia);
-      // const { token, farmacia } = resposta;
-      // await login(token, { id: farmacia.id, email: farmacia.email, tipo: 'farmacia' });
-
-      // Por enquanto, simula sucesso
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      console.log('[useAuth] Farmácia registrada com sucesso!');
-
-      // Simula login automático
-      const mockToken = 'mock-token-' + Date.now();
-      await login(mockToken, {
-        id: Date.now(),
-        email: dadosFarmacia.email,
-        nome: dadosFarmacia.nomeFantasia,
-        tipo: 'farmacia',
-      });
-
-      return true;
-    } catch (erro: any) {
-      console.error('[useAuth] Erro ao registrar farmácia:', erro);
-      throw new Error(erro.message || 'Erro ao registrar farmácia');
-    } finally {
-      definirCarregando(false);
-    }
-  }, [login]);
-
   return {
     // Nomenclatura em Português (padrão OOP)
     usuario,
@@ -160,7 +128,6 @@ export function useAuth() {
     login,
     logout,
     atualizarUsuario,
-    registerFarmacia,
 
     // Aliases para compatibilidade com código legado (inglês)
     user: usuario ? {

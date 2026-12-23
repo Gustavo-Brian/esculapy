@@ -75,7 +75,7 @@ export const loginCliente = async (
     // Busca dados completos do usuário do backend (incluindo role do banco de dados)
     // Passa os dados do login como fallback caso /user/me falhe
     const { getMeData } = require('../usuario/usuarioService');
-    await getMeData(response.usuario);
+    await getMeData();
 
     return response;
   } catch (error) {
@@ -141,7 +141,7 @@ export const registerCliente = async (
     // Busca dados completos do usuário do backend (incluindo role do banco de dados)
     // Passa os dados do registro como fallback caso /user/me falhe
     const { getMeData } = require('../usuario/usuarioService');
-    await getMeData(response.usuario);
+    await getMeData();
 
     return response;
   } catch (error) {
@@ -212,7 +212,7 @@ export const registerFarmacia = async (
     // Busca dados completos do usuário do backend (incluindo role do banco de dados)
     // Passa os dados do registro como fallback caso /user/me falhe
     const { getMeData } = require('../usuario/usuarioService');
-    await getMeData(response.usuario);
+    await getMeData();
 
     return response;
   } catch (error) {

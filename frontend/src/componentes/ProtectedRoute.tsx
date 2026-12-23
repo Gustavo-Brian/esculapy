@@ -12,10 +12,12 @@ import { temaMedico } from '@/src/estilos/temaMedico';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
+  requiredRole?: string;
 }
 
-export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { authenticated, loading } = useAuth();
+export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requiredRole }) => {
+  const { authenticated: signedIn, loading, usuario } = useAuth();
+  const authenticated = signedIn && (!requiredRole || usuario?.role === requiredRole);
   const pathname = usePathname();
 
   useEffect(() => {

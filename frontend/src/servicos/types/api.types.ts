@@ -838,6 +838,7 @@ export interface PedidosPendentesResponse {
 
 // Farmacêutico (usuário)
 export interface Farmaceutico {
+  updatedAt: string;
   id: number;
   nome: string;
   email: string;
@@ -915,6 +916,7 @@ export interface PedidoStatusUpdateRequest {
 
 // Resposta do backend GET /api/produtos/buscar?nome=
 export interface EstoqueResponse {
+  version?: number;
   estoqueId: number;
   produtoId: number;
   produtoNome: string;
@@ -930,6 +932,7 @@ export interface EstoqueResponse {
 
 // Request para adicionar produto ao estoque (POST /api/farmacia-admin/estoque)
 export interface EstoqueRequest {
+  version?: number;
   produtoId: number;
   preco: number;
   quantidade: number;
@@ -1039,19 +1042,6 @@ export interface RegisterFarmaceuticoRequest {
 }
 
 // Response do backend - Farmacêutico cadastrado
-export interface Farmaceutico {
-  id: number;
-  nome: string;
-  email: string;
-  cpf: string;
-  crfP: string;
-  numeroCelular: string;
-  ativo: boolean;
-  farmaciaId: number;
-  createdAt: string;
-  updatedAt: string;
-}
-
 // Request para atualizar farmacêutico
 export interface UpdateFarmaceuticoRequest {
   nome: string;

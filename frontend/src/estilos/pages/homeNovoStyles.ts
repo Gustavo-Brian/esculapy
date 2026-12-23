@@ -540,17 +540,7 @@ export const homeNovoStyles = StyleSheet.create({
     minHeight: 40,
   },
 
-  infoFarmacia: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    marginBottom: 8,
-  },
 
-  nomeFarmacia: {
-    fontSize: 13,
-    color: temaMedico.cores.textoSecundario,
-  },
 
   containerPrecos: {
     marginBottom: 12,

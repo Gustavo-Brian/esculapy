@@ -28,6 +28,9 @@ export const listarEnderecos = async (): Promise<EnderecosResponse> => {
     // Backend pode retornar ApiResponse<List<Endereco>> ou array direto
     const dados = response.data.data || response.data;
 
+    if (Array.isArray(dados.content)) {
+      return { enderecos: dados.content, total: dados.totalElements };
+    }
     // Se for array direto
     if (Array.isArray(dados)) {
       console.log('[EnderecoService] ✅ Formato array direto detectado');

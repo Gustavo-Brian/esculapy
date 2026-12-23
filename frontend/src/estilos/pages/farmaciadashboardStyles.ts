@@ -183,7 +183,7 @@ export const farmaciadashboardStyles = StyleSheet.create({
   },
 
   stat__valor: {
-    fontSize: tipografia.tamanhos.tituloMedio,
+    fontSize: tipografia.tamanhos.grande,
     fontWeight: tipografia.pesos.bold,
     color: cores.textoEscuro,
     marginBottom: 4,
@@ -219,7 +219,7 @@ export const farmaciadashboardStyles = StyleSheet.create({
   },
 
   grafico__total: {
-    fontSize: tipografia.tamanhos.tituloMedio,
+    fontSize: tipografia.tamanhos.grande,
     fontWeight: tipografia.pesos.bold,
     color: '#4F46E5',
   },
@@ -241,7 +241,7 @@ export const farmaciadashboardStyles = StyleSheet.create({
     flex: 1,
     marginHorizontal: 2,
     borderRadius: bordas.raios.pequeno,
-    ...flexCentro('center', 'flex-end'),
+    alignItems: 'center', justifyContent: 'flex-end',
     paddingBottom: espacamentos.pequeno,
   },
 

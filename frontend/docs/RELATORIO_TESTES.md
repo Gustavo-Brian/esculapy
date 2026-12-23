@@ -1,3 +1,5 @@
+> Archived academic notes. Commands, coverage and results refer to an earlier version. See the repository README for current verification.
+
 # Relatório de Testes - Esculapi
 
 ## Índice
