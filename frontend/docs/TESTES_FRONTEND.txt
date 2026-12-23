@@ -372,7 +372,7 @@ CT15: Login de Cliente
 
     Mock da API:
       Status ................. 200 OK
-      Body ................... { token: "eyJhbGc...", userId: 1, role: "CLIENTE" }
+      Body ................... { token: "<example-token>", userId: 1, role: "CLIENTE" }
 
     Validações:
       ✓ Token armazenado no AsyncStorage
@@ -417,7 +417,7 @@ CT16: Cadastro de Cliente
 
     Mock da API:
       Status ................. 200 OK
-      Body ................... { token: "eyJhbGc...", userId: 2 }
+      Body ................... { token: "<example-token>", userId: 2 }
 
     Validações:
       ✓ CPF enviado sem formatação (apenas números)
