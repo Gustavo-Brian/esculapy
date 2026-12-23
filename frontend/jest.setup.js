@@ -1,3 +1,4 @@
+/* global jest */
 // Jest Setup File
 // Configurações globais para testes
 

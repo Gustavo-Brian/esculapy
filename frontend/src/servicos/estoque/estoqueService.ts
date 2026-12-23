@@ -111,6 +111,7 @@ export const buscarEstoqueProprio = async (nome: string = ''): Promise<EstoqueRe
 
           return {
             estoqueId: item.id,
+            version: item.version,
             produtoId: item.produtoId,
             produtoNome,
             produtoDescricao,

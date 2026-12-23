@@ -65,7 +65,7 @@ describe('Validação de Token JWT', () => {
   };
 
   it('deve validar token JWT correto', () => {
-    const tokenValido = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlckBleGFtcGxlLmNvbSJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+    const tokenValido = 'header.payload.signature';
     expect(validarToken(tokenValido)).toBe(true);
   });
 

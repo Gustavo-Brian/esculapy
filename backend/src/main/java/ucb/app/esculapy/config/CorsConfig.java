@@ -26,14 +26,10 @@ public class CorsConfig {
 
         // Origens permitidas (URLs do frontend).
         // Em produção, esta lista deve ser restrita a URLs específicas por segurança.
-        configuration.setAllowedOriginPatterns(Arrays.asList(
-                "http://localhost:*",
-                "http://127.0.0.1:*",
-                "exp://*",
-                "http://192.168.*.*:*"
+        configuration.setAllowedOrigins(Arrays.asList(
+                "http://localhost:8081", "http://127.0.0.1:8081",
+                "http://localhost:8082", "http://127.0.0.1:8082"
         ));
-
-        // Métodos HTTP permitidos
         configuration.setAllowedMethods(Arrays.asList(
                 "GET",
                 "POST",
@@ -62,7 +58,7 @@ public class CorsConfig {
         ));
 
         // Permitir credenciais (ex: headers de autenticação JWT)
-        configuration.setAllowCredentials(true);
+        configuration.setAllowCredentials(false);
 
         // Tempo de cache da configuração CORS (em segundos)
         configuration.setMaxAge(3600L);

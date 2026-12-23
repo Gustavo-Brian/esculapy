@@ -15,6 +15,10 @@ import java.util.Optional;
  */
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.OPTIMISTIC_FORCE_INCREMENT)
+    @Query("select p from Pedido p where p.id = :id")
+    Pedido lockForApproval(@Param("id") Long id);
+
     /**
      * Lista paginada de pedidos realizados por um cliente específico.
      *
@@ -35,8 +39,8 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
     @Query(value = "SELECT DISTINCT p FROM Pedido p " +
             "JOIN p.itens i " +
             "JOIN i.estoqueLojista el " +
-            "WHERE p.status = :status AND el.farmacia.id = :farmaciaId",
-            countQuery = "SELECT COUNT(DISTINCT p) FROM Pedido p JOIN p.itens i JOIN i.estoqueLojista el WHERE p.status = :status AND el.farmacia.id = :farmaciaId")
+            "WHERE p.receita.status = ucb.app.esculapy.model.enums.ReceitaStatus.PENDENTE_VALIDACAO AND p.status = :status AND el.farmacia.id = :farmaciaId",
+            countQuery = "SELECT COUNT(DISTINCT p) FROM Pedido p JOIN p.itens i JOIN i.estoqueLojista el WHERE p.receita.status = ucb.app.esculapy.model.enums.ReceitaStatus.PENDENTE_VALIDACAO AND p.status = :status AND el.farmacia.id = :farmaciaId")
     Page<Pedido> findPedidosPorStatusEFarmacia(
             @Param("status") PedidoStatus status,
             @Param("farmaciaId") Long farmaciaId,

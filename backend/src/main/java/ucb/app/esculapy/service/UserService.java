@@ -87,10 +87,7 @@ public class UserService {
      */
     @Transactional
     public void forgotPassword(String email) {
-        Usuario usuario = usuarioRepository.findByEmail(email).orElse(null);
-        if (usuario != null) {
-            System.out.println("LOG: Enviando e-mail de recuperação para " + email);
-        }
+        // Simulation only. No email, account disclosure or reset token.
     }
 
     /**

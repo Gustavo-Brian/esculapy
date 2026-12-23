@@ -132,7 +132,7 @@ export function QuantidadeModal({
                 <View style={styles.estoqueInfo}>
                   <Ionicons name="cube-outline" size={16} color={temaMedico.cores.textoSubtitulo} />
                   <Text style={styles.estoqueTexto}>
-                    {estoqueDisponivel} unidade{estoqueDisponivel !== 1 ? 's' : ''} disponível{estoqueDisponivel !== 1 ? 'is' : ''}
+                    {estoqueDisponivel} unidade{estoqueDisponivel !== 1 ? 's' : ''} {estoqueDisponivel !== 1 ? 'disponíveis' : 'disponível'}
                   </Text>
                 </View>
 
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 12,
     ...(Platform.OS === 'web' && {
-      maxHeight: '90vh',
+      maxHeight: '90%' as const,
     }),
   },
   header: {

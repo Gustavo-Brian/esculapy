@@ -16,6 +16,7 @@ import ucb.app.esculapy.service.AdminService;
  * Gerencia a aprovação/suspensão de farmácias e o status de usuários.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/admin")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor

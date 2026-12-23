@@ -52,9 +52,8 @@ public class PagamentoService {
             throw new ConflictException("Este pedido não está aguardando pagamento. Status atual: " + pedido.getStatus());
         }
 
-        System.out.println("LOG: [PagamentoService] Simulando criação de sessão de pagamento para o Pedido ID: " + pedidoId);
-        String urlPagamentoSimulada = "https://gateway.pagamento.simulado/pagar?pedidoId=" + pedido.getId() + "&valor=" + pedido.getValorTotal();
-
+        requireApprovedPrescription(pedido);
+        String urlPagamentoSimulada = "https://payment.invalid/simulation/" + pedido.getId();
         return new PagamentoResponse(urlPagamentoSimulada);
     }
 
@@ -84,7 +83,15 @@ public class PagamentoService {
             return;
         }
 
+        requireApprovedPrescription(pedido);
         pedido.setStatus(PedidoStatus.AGUARDANDO_CONFIRMACAO);
         pedidoRepository.save(pedido);
+    }
+
+    private void requireApprovedPrescription(Pedido pedido) {
+        if (pedido.getReceita() != null
+                && pedido.getReceita().getStatus() != ucb.app.esculapy.model.enums.ReceitaStatus.APROVADA) {
+            throw new ConflictException("Receita ainda não aprovada.");
+        }
     }
 }

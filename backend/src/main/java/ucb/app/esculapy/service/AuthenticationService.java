@@ -65,7 +65,7 @@ public class AuthenticationService {
         Usuario usuario = getUsuarioLogado();
         Farmacia farmacia = usuario.getFarmaciaAdmin();
 
-        if (farmacia == null) {
+        if (farmacia == null || farmacia.getStatus() != ucb.app.esculapy.model.enums.LojistaStatus.ATIVO) {
             throw new ForbiddenException("O usuário logado não possui um perfil de administrador de farmácia.");
         }
         return farmacia;
@@ -81,7 +81,7 @@ public class AuthenticationService {
         Usuario usuario = getUsuarioLogado();
         Farmaceutico farmaceutico = usuario.getFarmaceutico();
 
-        if (farmaceutico == null) {
+        if (farmaceutico == null || farmaceutico.getFarmacia().getStatus() != ucb.app.esculapy.model.enums.LojistaStatus.ATIVO) {
             throw new ForbiddenException("O usuário logado não possui um perfil de farmacêutico.");
         }
         return farmaceutico;

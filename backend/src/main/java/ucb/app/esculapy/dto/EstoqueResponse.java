@@ -19,6 +19,7 @@ public class EstoqueResponse {
     private String produtoNome;
     private Long farmaciaId;
     private String farmaciaNome;
+    private String farmaciaRazaoSocial;
     private BigDecimal preco;
     private Integer quantidade;
     private boolean ativo;
@@ -36,6 +37,7 @@ public class EstoqueResponse {
         this.produtoId = estoque.getProduto().getId();
         this.produtoNome = estoque.getProduto().getNome();
         this.farmaciaId = estoque.getFarmacia().getId();
+        this.farmaciaRazaoSocial = estoque.getFarmacia().getRazaoSocial();
         this.farmaciaNome = estoque.getFarmacia().getNomeFantasia();
     }
 }

@@ -72,6 +72,9 @@ class PedidoServiceTest {
         estoqueMock.setId(estoqueId);
         estoqueMock.setPreco(precoUnitario);
         estoqueMock.setQuantidade(10); // Tem 10 no estoque
+        var pharmacy = new ucb.app.esculapy.model.Farmacia();
+        pharmacy.setStatus(ucb.app.esculapy.model.enums.LojistaStatus.ATIVO);
+        estoqueMock.setFarmacia(pharmacy);
         estoqueMock.setProduto(produtoControlado);
 
         when(estoqueLojistaRepository.findById(estoqueId)).thenReturn(Optional.of(estoqueMock));
@@ -117,6 +120,9 @@ class PedidoServiceTest {
         EstoqueLojista estoqueMock = new EstoqueLojista();
         estoqueMock.setPreco(BigDecimal.TEN);
         estoqueMock.setQuantidade(100);
+        var pharmacy = new ucb.app.esculapy.model.Farmacia();
+        pharmacy.setStatus(ucb.app.esculapy.model.enums.LojistaStatus.ATIVO);
+        estoqueMock.setFarmacia(pharmacy);
         estoqueMock.setProduto(produtoLivre);
 
         when(estoqueLojistaRepository.findById(any())).thenReturn(Optional.of(estoqueMock));

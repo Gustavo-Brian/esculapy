@@ -15,6 +15,7 @@ import ucb.app.esculapy.service.CatalogoService;
  * Permite criar, atualizar e gerenciar o status dos produtos no catálogo.
  */
 @RestController
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RequestMapping("/api/admin/catalogo")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor

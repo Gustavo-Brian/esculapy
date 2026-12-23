@@ -296,7 +296,7 @@ export const buscarProdutosComOfertas = async (): Promise<
     return produtosDisponiveis;
   } catch (error: any) {
     console.error('[PublicoService] Erro ao buscar produtos com ofertas:', error);
-    return [];
+    throw error;
   }
 };
 

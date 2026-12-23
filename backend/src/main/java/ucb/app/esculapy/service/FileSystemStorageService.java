@@ -56,20 +56,23 @@ public class FileSystemStorageService implements StorageService {
         }
 
         try (InputStream inputStream = file.getInputStream()) {
-            String originalFilename = file.getOriginalFilename();
-            String extension = "";
-            if (originalFilename != null && originalFilename.contains(".")) {
-                extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-            }
-            String filename = UUID.randomUUID().toString() + extension;
-
-            Path destinationFile = this.rootLocation.resolve(Paths.get(filename))
-                    .normalize().toAbsolutePath();
-
-            Files.copy(inputStream, destinationFile, StandardCopyOption.REPLACE_EXISTING);
-
-            return destinationFile.toString();
-
+            String filename = UUID.randomUUID().toString();
+            Path target = rootLocation.resolve(filename);
+            Files.copy(inputStream, target);
+            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+                    new org.springframework.transaction.support.TransactionSynchronization() {
+                        @Override
+                        public void afterCompletion(int status) {
+                            if (status == STATUS_ROLLED_BACK) {
+                                try {
+                                    Files.deleteIfExists(target);
+                                } catch (IOException failure) {
+                                    throw new IllegalStateException("Failed to clean up attachment", failure);
+                                }
+                            }
+                        }
+                    });
+            return filename;
         } catch (IOException e) {
             throw new RuntimeException("Falha ao salvar o arquivo.", e);
         }

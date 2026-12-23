@@ -24,7 +24,7 @@ export function ProtectedFarmaciaRoute({ children }: ProtectedFarmaciaRouteProps
       if (!authenticated || !user) {
         // Não logado - redireciona para login
         console.log('🔒 Usuário não autenticado, redirecionando para login...');
-        router.replace('/(tabs)/login');
+        router.replace('/login');
         return;
       }
 

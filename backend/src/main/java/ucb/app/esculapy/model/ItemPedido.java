@@ -40,6 +40,10 @@ public class ItemPedido {
     @Column(nullable = false)
     private Integer quantidade;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal precoUnitario;
+
+    public String getProdutoNome() {
+        return estoqueLojista.getProduto().getNome();
+    }
 }
