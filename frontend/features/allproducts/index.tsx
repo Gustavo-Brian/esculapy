@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { View, FlatList, ActivityIndicator, Text, StyleSheet } from 'react-native';
+import { View, FlatList, Button, ActivityIndicator, Text, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
 import { temaMedico } from '@/src/estilos/temaMedico';
 
@@ -25,6 +25,8 @@ export default function AllProductsScreen() {
     stats,
     handlers,
     loading,
+    failed,
+    retry,
     searchTerm,
     onSearch,
     onClearSearch,
@@ -65,6 +67,11 @@ export default function AllProductsScreen() {
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color={temaMedico.cores.primaria} />
             <Text style={styles.loadingText}>Carregando produtos...</Text>
+          </View>
+        ) : failed ? (
+          <View style={styles.loadingContainer}>
+            <Text accessibilityRole="alert">Não foi possível carregar as ofertas.</Text>
+            <Button title="Tentar novamente" onPress={retry} />
           </View>
         ) : (
           /* Grid de Produtos */

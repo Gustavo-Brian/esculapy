@@ -40,12 +40,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.vendedor}
         </Text>
 
-        {/* Avaliação */}
-        <View style={styles.rating}>
-          <Ionicons name="star" size={14} color={temaMedico.cores.cardAmarelo} />
-          <Text style={styles.ratingText}>{product.avaliacao}</Text>
-        </View>
-
         {/* Preço */}
         <Text style={styles.price}>
           R$ {product.preco.toFixed(2).replace('.', ',')}
@@ -53,6 +47,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Botão Adicionar */}
         <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel={`Adicionar ${product.nome}`}
           style={styles.button}
           onPress={(e) => {
             e.stopPropagation();
@@ -107,17 +103,6 @@ const styles = StyleSheet.create({
     fontSize: temaMedico.fontes.tamanhos.xs,
     color: temaMedico.cores.textoSubtitulo,
     marginBottom: temaMedico.espacamentos.sm,
-  },
-  rating: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: temaMedico.espacamentos.sm,
-  },
-  ratingText: {
-    fontSize: temaMedico.fontes.tamanhos.sm,
-    fontWeight: temaMedico.fontes.pesos.semibold,
-    color: temaMedico.cores.textoTitulo,
-    marginLeft: 4,
   },
   price: {
     fontSize: temaMedico.fontes.tamanhos.lg,

@@ -9,7 +9,7 @@ import { router } from 'expo-router';
 import { temaMedico } from '@/src/estilos/temaMedico';
 import { buscarProdutosComOfertas } from '@/src/servicos/publico/publicoService';
 import { useCart } from '@/src/hooks/useCart';
-import type { CatalogoResponse, EstoqueResponse } from '@/src/servicos/types/api.types';
+import type { EstoqueResponse } from '@/src/servicos/types/api.types';
 import type {
   Product,
   ProductsStats,
@@ -38,11 +38,9 @@ export const useAllProducts = () => {
   /**
    * Carrega produtos da API
    */
-  useEffect(() => {
-    loadProducts();
-  }, []);
-
-  const loadProducts = async () => {
+  const [failed, setFailed] = useState(false);
+  const loadProducts = useCallback(async () => {
+    setFailed(false);
     try {
       setLoading(true);
       console.log('[AllProducts] Carregando produtos...');
@@ -71,7 +69,6 @@ export const useAllProducts = () => {
           id: produto.id,
           nome: produto.nome,
           vendedor,
-          avaliacao: 4.5, // Mock por enquanto
           preco: melhorOferta.preco,
           icone,
           cor,
@@ -87,69 +84,15 @@ export const useAllProducts = () => {
 
       setProducts(produtosFormatados);
       console.log('[AllProducts] ✅ Produtos carregados:', produtosFormatados.length);
-    } catch (error) {
-      console.error('[AllProducts] Erro ao carregar produtos:', error);
-      // Mantém produtos mockados em caso de erro
-      setProducts([
-    {
-      id: 1,
-      nome: 'Paracetamol 500mg',
-      vendedor: 'Farmácia Central',
-      avaliacao: 4.8,
-      preco: 15.9,
-      icone: 'medical',
-      cor: temaMedico.cores.cardRoxo,
-    },
-    {
-      id: 2,
-      nome: 'Vitamina C',
-      vendedor: 'Drogaria Saúde',
-      avaliacao: 4.9,
-      preco: 29.99,
-      icone: 'fitness',
-      cor: temaMedico.cores.cardVerde,
-    },
-    {
-      id: 3,
-      nome: 'Protetor Solar FPS 50',
-      vendedor: 'Pharma Bem-Estar',
-      avaliacao: 4.7,
-      preco: 54.5,
-      icone: 'sunny',
-      cor: temaMedico.cores.cardAmarelo,
-    },
-    {
-      id: 4,
-      nome: 'Curativos (10 un)',
-      vendedor: 'Farmácia Central',
-      avaliacao: 4.6,
-      preco: 8.0,
-      icone: 'bandage',
-      cor: temaMedico.cores.cardAzul,
-    },
-    {
-      id: 5,
-      nome: 'Ibuprofeno 400mg',
-      vendedor: 'Pharma Bem-Estar',
-      avaliacao: 4.9,
-      preco: 22.3,
-      icone: 'medical',
-      cor: temaMedico.cores.cardRoxo,
-    },
-        {
-          id: 6,
-          nome: 'Xarope para Tosse',
-          vendedor: 'Drogaria Saúde',
-          avaliacao: 4.5,
-          preco: 35.0,
-          icone: 'water',
-          cor: temaMedico.cores.cardVerde,
-        },
-      ]);
+    } catch {
+      setProducts([]);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => { void loadProducts(); }, [loadProducts]);
 
   /**
    * Produtos filtrados pela busca
@@ -211,9 +154,9 @@ export const useAllProducts = () => {
       return;
     }
 
-    // Adicionar múltiplas vezes baseado na quantidade
-    for (let i = 0; i < quantidade; i++) {
-      await adicionarAoCarrinho(produtoSelecionado.ofertaSelecionada);
+    if (!await adicionarAoCarrinho(produtoSelecionado.ofertaSelecionada, quantidade)) {
+      Alert.alert('Erro', 'Não foi possível atualizar o carrinho.');
+      return;
     }
 
     setModalVisible(false);
@@ -265,6 +208,8 @@ export const useAllProducts = () => {
     stats,
     handlers,
     loading,
+    failed,
+    retry: loadProducts,
     searchTerm,
     onSearch: handleSearch,
     onClearSearch: handleClearSearch,

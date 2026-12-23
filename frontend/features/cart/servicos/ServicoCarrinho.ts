@@ -86,7 +86,7 @@ export class ServicoCarrinho {
     const itemExistente = this._itens.find(i => i.estoqueId === item.estoqueId);
 
     if (itemExistente) {
-      itemExistente.incrementar();
+      itemExistente.definirQuantidade(itemExistente.quantidade + item.quantidade);
       console.log('[ServicoCarrinho] Quantidade incrementada:', itemExistente.nome);
     } else {
       this._itens.push(item);

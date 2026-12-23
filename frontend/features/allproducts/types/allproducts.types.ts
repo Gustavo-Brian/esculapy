@@ -9,7 +9,6 @@ export interface Product {
   id: number;
   nome: string;
   vendedor: string;
-  avaliacao: number;
   preco: number;
   icone: string;
   cor: string;
