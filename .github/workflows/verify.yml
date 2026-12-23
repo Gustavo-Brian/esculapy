@@ -1,0 +1,65 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          overwrite-settings: false
+      - name: Test orders against MySQL 8.4.13
+        working-directory: backend
+        run: |
+          for key in MYSQL_ROOT_PASSWORD MYSQL_PASSWORD ADMIN_PASSWORD JWT_SECRET WEBHOOK_SECRET; do
+            value=$(openssl rand -hex 32)
+            echo "::add-mask::$value"
+            export "$key=$value"
+          done
+          docker run -d --name market -p 127.0.0.1:33972:3306 \
+            -e MYSQL_ROOT_PASSWORD -e MYSQL_PASSWORD -e MYSQL_DATABASE=esc_test -e MYSQL_USER=esc \
+            mysql:8.4.13@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+          trap 'docker stop market >/dev/null' EXIT
+          for attempt in {1..90}; do
+            if docker exec -e MYSQL_PWD="$MYSQL_PASSWORD" market mysql -h127.0.0.1 -uesc esc_test -e 'SELECT 1' 2>/dev/null; then break; fi
+            sleep 1
+          done
+          export TEST_DB_URL='jdbc:mysql://127.0.0.1:33972/esc_test?connectionTimeZone=UTC'
+          export TEST_DB_USER=esc TEST_DB_PASSWORD="$MYSQL_PASSWORD" ADMIN_EMAIL=admin@example.invalid
+          ./mvnw -B -ntp -DfailIfNoTests=true clean verify dependency:analyze-duplicate \
+            com.github.spotbugs:spotbugs-maven-plugin:4.10.5.0:check -Dspotbugs.threshold=High
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Check TypeScript, test components and export the Android bundle
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
+          npm run check
+          npm run lint
+          npm test -- --runInBand
+          npm run export
