@@ -1,14 +1,16 @@
 # Esculapy
 
-A pharmacy marketplace built by **Equipe Esculapi at Universidade Católica de Brasília (UCB)**. In this local academic demo, a customer chooses an offer, reserves two units and cancels the order. The pharmacy gets both units back once, even if two cancellation requests arrive together.
-
-The portfolio work focuses on the Spring Boot order lifecycle, MySQL concurrency and the Expo checkout. The original design, brand and academic work belong to the team. [Commit history](https://github.com/Gustavo-Brian/esculapy/commits/main/) records individual changes. Use synthetic data only. All payments are simulated.
+In this local pharmacy marketplace demo, a customer chooses an offer, reserves two units and cancels the order. The pharmacy gets both units back once, even if two cancellation requests arrive together. Use synthetic data only. All payments are simulated.
 
 | Browse offers | Review the cart | Reserve two units | Cancel the order |
 |:--:|:--:|:--:|:--:|
 | ![Four offers in the Android catalog](docs/android/catalog.png) | ![Two units at R$32.75 each, delivered to a demo address](docs/android/cart.png) | ![Order 1 awaiting payment for R$65.50](docs/android/order.png) | ![The same order marked Cancelado](docs/android/cancel.png) |
 
 Android 14 emulator, Expo Go 54.0.8, December 2026. The Portuguese interface uses the sample data below. Open any screenshot for full size.
+
+## Project Background
+
+**Equipe Esculapi at Universidade Católica de Brasília (UCB)** developed this pharmacy marketplace as a group project. The December 2026 portfolio revision focused on the Expo checkout and the Spring Boot order lifecycle, with MySQL tests for simultaneous purchases and cancellations. The original design, brand and academic work belong to the team. The [commit history](https://github.com/Gustavo-Brian/esculapy/commits/main/) records individual changes.
 
 ## Run locally
 
